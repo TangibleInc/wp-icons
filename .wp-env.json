@@ -1,0 +1,9 @@
+{
+  "core": "https://wordpress.org/wordpress-7.2.zip",
+  "port": 8942,
+  "testsEnvironment": false,
+  "mappings": {
+    "wp-content/wp-icons": ".",
+    "wp-content/mu-plugins": "./tests/mu-plugins"
+  }
+}

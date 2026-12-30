@@ -1,0 +1,16 @@
+{
+  "name": "@tangible/wp-icons",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "GPL-2.0-or-later",
+  "scripts": {
+    "icons": "node tools/build.mjs",
+    "test": "node --test tests/*.test.mjs && wp-env run cli --env-cwd=wp-content/wp-icons wp eval-file tests/registry.php",
+    "env": "wp-env"
+  },
+  "devDependencies": {
+    "@tangible/ui": "0.3.25",
+    "@wordpress/env": "12.4.1"
+  }
+}
