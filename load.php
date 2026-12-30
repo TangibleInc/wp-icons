@@ -11,14 +11,21 @@
  * @package Tangible_WP_Icons
  */
 
-// Composer includes this file whenever its autoloader loads, which can be before
-// WordPress or without it, as in PHPUnit. So return: an exit would end that run.
-if ( ! defined( 'ABSPATH' ) || ! function_exists( 'add_action' ) ) {
+// Opened directly in a browser: stop. On the command line, Composer includes this
+// file whenever its autoloader loads, which can be before WordPress or without it, as
+// in PHPUnit. So return there: an exit would end that run.
+if ( ! defined( 'ABSPATH' ) ) {
+	if ( 'cli' !== PHP_SAPI ) {
+		exit;
+	}
+	return;
+}
+if ( ! function_exists( 'add_action' ) ) {
 	return;
 }
 
 // Keep in step with package.json. `npm test` checks.
-$GLOBALS['tangible_wp_icons_copies'][ __DIR__ ] = '0.1.1';
+$GLOBALS['tangible_wp_icons_copies'][ __DIR__ ] = '0.1.2';
 
 if ( ! function_exists( 'tangible_wp_icons_dir' ) ) {
 	/**

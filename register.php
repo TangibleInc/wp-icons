@@ -8,8 +8,9 @@
 defined( 'ABSPATH' ) || exit;
 
 ( static function (): void {
-	// The Icons API arrived in WordPress 7.1.
-	if ( ! function_exists( 'wp_register_icon' ) ) {
+	// The Icons API arrived in WordPress 7.1. Plugin Check wants each function
+	// checked by name.
+	if ( ! function_exists( 'wp_register_icon_collection' ) || ! function_exists( 'wp_register_icon' ) ) {
 		return;
 	}
 
